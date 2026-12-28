@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "OCR Text Cleaner & Note Formatter",
+  "short_name": "OCR Cleaner",
+  "version": "1.0.0",
+  "description": "100% offline tool to clean noisy OCR output: fix broken line wraps, remove stray spaces, format Markdown bullets, or export TXT, MD, and CSV.",
+  "homepage_url": "https://inkocr.com/",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "OCR Text Cleaner & Note Formatter",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "permissions": [],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "ocr-text-cleaner@inkocr.com",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}
