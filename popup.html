@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OCR Text Cleaner &amp; Note Formatter</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand-row">
+        <img src="icons/icon-32.png" alt="OCR Cleaner icon" class="brand-icon" width="24" height="24" />
+        <div>
+          <h1 class="title">OCR Text Cleaner</h1>
+          <p class="subtitle">100% Offline Note &amp; Scan Formatter</p>
+        </div>
+      </div>
+      <span class="badge">Zero Permissions</span>
+    </header>
+
+    <section class="toolbar" aria-label="Cleaning actions">
+      <button type="button" id="btn-full-clean" class="btn btn-primary" title="Fix broken lines, de-hyphenate, trim spaces, and strip page markers">Quick Clean All</button>
+      <button type="button" id="btn-fix-lines" class="btn btn-secondary" title="Join broken line wraps and de-hyphenate split words">Fix Broken Lines</button>
+      <button type="button" id="btn-clean-spaces" class="btn btn-secondary" title="Collapse repeated spaces, tabs, and excess blank lines">Clean Spaces</button>
+      <button type="button" id="btn-markdown" class="btn btn-secondary" title="Normalize bullets and headings into clean Markdown notes">Markdown Bullets</button>
+      <button type="button" id="btn-csv" class="btn btn-secondary" title="Convert tabular or key-value OCR lines into CSV format">Format as CSV</button>
+      <button type="button" id="btn-strip-pages" class="btn btn-secondary" title="Remove standalone OCR page numbers and edge clutter">Strip Page #s</button>
+    </section>
+
+    <section class="editor-wrap">
+      <div class="editor-meta">
+        <label for="ocr-input" class="editor-label">Raw or Cleaned OCR Text</label>
+        <div class="mini-actions">
+          <button type="button" id="btn-undo" class="link-btn" disabled>Undo</button>
+          <button type="button" id="btn-sample" class="link-btn">Load Sample</button>
+          <button type="button" id="btn-clear" class="link-btn">Clear</button>
+        </div>
+      </div>
+      <textarea id="ocr-input" spellcheck="false" rows="11" placeholder="Paste noisy OCR text from handwritten notes, PDFs, or screenshots here..."></textarea>
+      <div class="stats-bar">
+        <span id="stat-counts">0 words · 0 lines · 0 chars</span>
+        <span id="stat-status" class="status-pill" aria-live="polite">Ready</span>
+      </div>
+    </section>
+
+    <section class="export-bar" aria-label="Export options">
+      <button type="button" id="btn-copy" class="btn btn-ink">Copy Cleaned Text</button>
+      <div class="download-group">
+        <button type="button" id="btn-dl-txt" class="btn btn-outline">.txt</button>
+        <button type="button" id="btn-dl-md" class="btn btn-outline">.md</button>
+        <button type="button" id="btn-dl-csv" class="btn btn-outline">.csv</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Runs locally in Firefox · No network calls</span>
+      <span class="footer-links">
+        <a href="https://inkocr.com/" target="_blank" rel="noopener noreferrer">Scan Handwriting (InkOCR)</a>
+        ·
+        <a href="https://inkocr.com/handwriting-to-word" target="_blank" rel="noopener noreferrer">Word OCR</a>
+      </span>
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
